@@ -12,7 +12,6 @@ import { OrderHistoryComponent } from './order-history/order-history.component';
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { AdminGuard } from './admin.guard';
 import { UnauthorizedComponent } from './unauthorized/unauthorized.component';
-import { ChatComponent } from './chat/chat.component';  // Import your chat component
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -28,6 +27,5 @@ export const routes: Routes = [
   { path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [AdminGuard] },
   { path: 'unauthorized', component: UnauthorizedComponent },
   { path: 'signup', component: RegisterComponent },
-  { path: 'chat', component: ChatComponent },  // Add the route for chat
   { path: '**', redirectTo: '' }
 ];

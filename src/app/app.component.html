@@ -17,10 +17,6 @@
         <mat-icon>restaurant_menu</mat-icon> Menu
       </a>
 
-      <!-- Chatbot link always visible -->
-      <a mat-button routerLink="/chat" style="color:white;">
-        <mat-icon>chat</mat-icon> Chat
-      </a>
 
       <!-- User Only -->
       <a mat-button *ngIf="isLoggedIn && !isAdmin" routerLink="/cart" style="color:white;">
