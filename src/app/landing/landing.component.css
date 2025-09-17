@@ -283,6 +283,43 @@
   opacity: 1;
 }
 
+/* Loading and No Categories States */
+.loading-message, .no-categories-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.loading-message {
+  color: #14b8a6;
+}
+
+.loading-message p {
+  position: relative;
+  display: inline-block;
+}
+
+.loading-message p::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #14b8a6;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .hero-title {

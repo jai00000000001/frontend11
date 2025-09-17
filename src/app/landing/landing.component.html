@@ -30,7 +30,12 @@
     </div>
 
     <div class="category-grid">
-      <!-- 🔥 Dynamic categories -->
+      <!-- Loading state -->
+      <div *ngIf="isLoading" class="loading-message">
+        <p>Loading categories...</p>
+      </div>
+      
+      <!-- Dynamic categories from backend -->
       <div
         class="elegant-category-card"
         *ngFor="let cat of categories"
@@ -40,6 +45,7 @@
           <img
             [src]="cat.imageUrl || 'assets/images/default-food.jpg'"
             [alt]="cat.name"
+            loading="lazy"
           />
           <div class="card-overlay"></div>
         </div>
@@ -48,6 +54,11 @@
           <p>Explore our {{ cat.name }} selection</p>
           <div class="card-arrow">→</div>
         </div>
+      </div>
+      
+      <!-- No categories message -->
+      <div *ngIf="!isLoading && categories.length === 0" class="no-categories-message">
+        <p>No categories available at the moment.</p>
       </div>
     </div>
   </div>

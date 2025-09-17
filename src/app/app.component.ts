@@ -5,6 +5,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { FloatingChatbotComponent } from './shared/floating-chatbot/floating-chatbot.component';
 
 @Component({
   selector: 'app-root',
@@ -16,7 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
     RouterLinkActive,
     MatButtonModule,
     MatIconModule,
-    MatToolbarModule
+    MatToolbarModule,
+    FloatingChatbotComponent
   ],
   templateUrl: './app.component.html'
 })

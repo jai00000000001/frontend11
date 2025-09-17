@@ -1,0 +1,93 @@
+<!-- Floating Chatbot Icon and Window -->
+<div class="floating-chatbot-container">
+  <!-- Floating Chat Button -->
+  <button 
+    class="floating-chat-button" 
+    (click)="toggleChat()" 
+    [attr.aria-label]="isOpen ? 'Close chat' : 'Open chat'"
+    [class.open]="isOpen">
+    <mat-icon class="chat-icon">{{ isOpen ? 'close' : 'chat' }}</mat-icon>
+    <span class="notification-badge" *ngIf="messages.length > 1 && !isOpen">!</span>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" *ngIf="isOpen" [@slideInOut]>
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-title">
+        <mat-icon class="bot-icon">smart_toy</mat-icon>
+        <span>TruYum Assistant</span>
+      </div>
+      <button class="close-button" (click)="toggleChat()" aria-label="Close chat">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="chat-body" #chatBody>
+      <!-- Welcome Message -->
+      <div class="welcome-message" *ngIf="messages.length <= 1">
+        <div class="welcome-content">
+          <mat-icon class="welcome-icon">waving_hand</mat-icon>
+          <h3>Welcome to TruYum!</h3>
+          <p>I'm here to help you with menu recommendations, orders, and any questions you might have.</p>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-container">
+        <div 
+          *ngFor="let msg of messages; trackBy: trackByIndex; let i = index"
+          class="message-wrapper"
+          [class.user-message]="msg.sender === 'You'"
+          [class.bot-message]="msg.sender === 'Bot'">
+          
+          <div class="message-bubble">
+            <div class="message-header">
+              <span class="sender-name">{{ msg.sender }}</span>
+              <span class="message-time" *ngIf="msg.timestamp">
+                {{ msg.timestamp | date:'short' }}
+              </span>
+            </div>
+            <div class="message-text">{{ msg.text }}</div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" *ngIf="isTyping">
+          <div class="typing-content">
+            <mat-icon class="bot-icon">smart_toy</mat-icon>
+            <span>TruYum Assistant is typing</span>
+            <div class="typing-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Footer -->
+    <div class="chat-footer">
+      <div class="input-container">
+        <input 
+          [(ngModel)]="userInput" 
+          (keyup.enter)="sendMessage()" 
+          placeholder="Type your message here..." 
+          [disabled]="isTyping"
+          class="chat-input"
+          maxlength="500"
+          autocomplete="off" />
+        
+        <button 
+          (click)="sendMessage()" 
+          [disabled]="!userInput.trim() || isTyping"
+          class="send-button"
+          [attr.aria-label]="isTyping ? 'Sending message...' : 'Send message'">
+          <mat-icon>{{ isTyping ? 'schedule' : 'send' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
